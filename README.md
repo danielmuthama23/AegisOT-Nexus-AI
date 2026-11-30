@@ -295,7 +295,65 @@ AegisOT is a deployable research and demonstration platform, not a safety-certif
 
 A real deployment would require authenticated APIs, per-role authorization, secure network segmentation, asset discovery adapters, protocol collectors, message brokers or streaming storage, signed audit trails, retention controls, and integration through an OT-approved change and safety process.
 
+## Interface screenshots
+
+The following screenshots show the working React command center from the implemented application.
+
+### AI Investigation
+
+![AI Investigation screenshot](screenshots/Screenshot%202026-12-01%20at%2000-53-57%20AegisOT%20Nexus%20AI.png)
+
+The AI Investigation view accepts a defensive security question and runs the complete evidence-based investigation workflow. The example question asks why the water tower is behaving abnormally. The output identifies the process state and active detections in the captured snapshot and explicitly notes that observations do not prove malicious activity.
+
+The page presents the six coordinated stages:
+
+- **Sentinel:** reviews active detections.
+- **Atlas:** correlates affected asset context.
+- **Sherlock:** groups and examines the evidence.
+- **Oracle:** calculates the operational risk result.
+- **Athena:** retrieves relevant OT knowledge.
+- **Guardian:** proposes defensive next steps.
+
+The result also lists retrieved source documents with citations, allowing operators to inspect the knowledge used by the investigation.
+
+### Overview
+
+![Overview screenshot](screenshots/Screenshot%202026-12-01%20at%2000-54-28%20AegisOT%20Nexus%20AI.png)
+
+The Overview dashboard provides a live summary of the water-treatment security posture. In the captured snapshot, it reports six registered OT assets, two open alerts, a water level of approximately 69.08%, and a rule-based risk index of 8/100. The process state is normal.
+
+The water-level telemetry chart shows the synthetic process signal changing over time. The process panel visualizes the current tank level and reports that the pump is normal and the float is normal. Recent security alerts and scenario controls are also displayed for situational awareness and isolated testing.
+
+### OT Assets
+
+![OT Assets screenshot](screenshots/Screenshot%202026-12-01%20at%2000-54-57%20AegisOT%20Nexus%20AI.png)
+
+The OT Assets view shows the registered industrial inventory. It includes a water tower PLC, chemical dosing PLC, water-level sensor, chemical concentration sensor, pump, and operator HMI. Each row identifies the asset type, zone, protocol or interface, criticality score, and online status.
+
+The inventory is stored in PostgreSQL and rendered from the live `/api/v1/assets` endpoint. This is an asset registry for the isolated demonstration environment, not an inventory produced by live discovery or network scanning.
+
+### Knowledge Center
+
+![Knowledge Center screenshot](screenshots/Screenshot%202026-12-01%20at%2000-55-08%20AegisOT%20Nexus%20AI.png)
+
+The Knowledge Center supports document ingestion and evidence retrieval. The interface provides a document upload control and a list of indexed documents.
+
+The displayed index includes the seeded OT security sources for Modbus, water treatment, incident response, and ICS threat intelligence. Operators can upload PDF, TXT, MD, CSV, or LOG documents up to 8 MB. Uploaded and seeded content becomes available to the Athena retrieval stage and the knowledge query API.
+
+### Digital Twin
+
+![Digital Twin screenshot](screenshots/Screenshot%202026-12-01%20at%2000-55-26%20AegisOT%20Nexus%20AI.png)
+
+The Digital Twin view provides a visual representation of the isolated water-treatment process. The screenshot shows the tank at approximately 64.81%, with the pump in the normal state and the float in the normal state.
+
+The Scenario Laboratory offers three allowlisted controls:
+
+- sensor discrepancy testing;
+- chemical dosing anomaly testing;
+- restoration of the normal baseline.
+
+These controls demonstrate detection and investigation behavior without sending a command to a real pump, PLC, valve, or process-safety system.
+
 ## Safety and responsible use
 
 The included model is educational and synthetic. It must not be connected to real infrastructure or used to operate process equipment. Validate all operational decisions with qualified OT and safety engineers. AI-generated findings are advisory, and no AI tool has unrestricted PLC write access.
-# AegisOT-Nexus-AI
